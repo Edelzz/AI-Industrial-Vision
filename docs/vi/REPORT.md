@@ -48,6 +48,9 @@ python -m scripts.capture --verify
 - Cần giải thích — Vì sao FOV thay đổi khi độ phân giải giữ nguyên? Khi nào phơi sáng dài gây nhòe? Vì sao FPS preview khác driver?
 - Việc tiếp theo — Chụp hai ảnh mỗi nhóm, thử phím S/Q/Esc, kiểm tra độ nét, FPS preview, WD và FOV rồi chạy `python -m scripts.capture --verify`.
 
+
+SYNTHETIC · 10 cặp QR Code và Data Matrix. Đọc lại đúng nội dung và định dạng 20/20 PNG và 20/20 nhãn trên PDF kết xuất ở 150 dpi. Chưa kiểm tra bản in hoặc màn hình qua webcam. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
+
 <details>
 <summary>Mẫu ghi kết quả ngày tiếp theo</summary>
 

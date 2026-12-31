@@ -48,6 +48,9 @@ python -m scripts.capture --verify
 - Explain how FOV changes at fixed resolution, why long exposures blur motion and why preview FPS can differ from driver FPS.
 - Next task — Take two images per group, test S/Q/Esc, review focus, preview FPS, WD and FOV, then run `python -m scripts.capture --verify`.
 
+
+SYNTHETIC · 10 paired QR Code and Data Matrix labels. Format and payload matched for 20/20 PNGs and 20/20 PDF labels rendered at 150 dpi. Printed and on-screen webcam reads remain untested. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
+
 <details>
 <summary>Daily results template</summary>
 

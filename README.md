@@ -99,6 +99,12 @@ lưu ảnh. Lệnh cuối mở cửa sổ trực tiếp. Có thể bỏ các tù
 kiểm tra công tắc riêng tư và `ls -l /dev/video*`. Thử `--camera 1 --probe`
 nếu có thiết bị tương ứng. Hai nút thiết bị có thể thuộc cùng một webcam.
 
+### Nhãn chụp thử
+
+[PDF A4](results/day01/labels/labels.pdf) · [PNG / ZIP](results/day01/labels/phone.zip) · [CSV](results/day01/labels/manifest.csv)
+
+In ở tỷ lệ 100% và cắt theo đường xám, hoặc giải nén ZIP trên điện thoại. Chỉ đưa một nhãn vào khung hình. Dùng cùng nhãn cho cả năm nhóm.
+
 ### Quy trình thu 10 ảnh
 
 Cố định laptop và dùng một nhãn giả lập. Giữ mặt nhãn song song với camera.

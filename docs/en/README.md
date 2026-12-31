@@ -98,6 +98,12 @@ options to use `configs/camera.toml`. If opening fails, close competing apps,
 check privacy controls and run `ls -l /dev/video*`. Try `--camera 1 --probe`
 if available. Multiple device nodes can belong to one webcam.
 
+### Test labels
+
+[PDF A4](../../results/day01/labels/labels.pdf) · [PNG / ZIP](../../results/day01/labels/phone.zip) · [CSV](../../results/day01/labels/manifest.csv)
+
+Print at 100% and cut along the grey lines or unzip on your phone. Show one label at a time. Keep the same label for all five groups.
+
 ### Collecting ten images
 
 Fix the laptop in place. Use one fictional label parallel to the camera.
