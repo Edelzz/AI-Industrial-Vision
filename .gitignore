@@ -1,0 +1,45 @@
+# Python and local settings
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Build outputs
+build/
+dist/
+bin/
+obj/
+*.egg-info/
+
+# Local runs and databases
+*.log
+logs/
+runs/
+*.db
+*.db-*
+*.sqlite*
+*.pt
+*.pth
+*.onnx
+*.engine
+models/weights/
+dataset/raw/
+dataset/generated/
+dataset/**/*.jpg
+dataset/**/*.jpeg
+dataset/**/*.png
+*.mp4
+*.avi
+
+# Local project plans in any language
+PROJECT_PLAN.md
+PROJECT_PLAN.*.md

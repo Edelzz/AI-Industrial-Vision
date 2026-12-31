@@ -1,0 +1,2 @@
+# Bootstrap uses only the Python standard library.
+# Pin OpenCV after testing camera acquisition in Day 01.
