@@ -17,7 +17,7 @@ thiết bị video. Day 01 cần mở webcam thật và kiểm tra OpenCV.
 
 ## Day 01 — Industrial Machine Vision & Image Acquisition · 2026-12-31
 
-**Day 01 · PENDING** — Camera 0 đạt 1280 × 720, 10,0 FPS khi đo khoảng một giây không mở preview. Chờ 10 ảnh thật.
+**Day 01 · PASS** — Đã xác minh 10 ảnh webcam 1280 × 720, mỗi nhóm có một QR Code và một Data Matrix.
 
 - Mục tiêu — Thu ảnh có kiểm soát và lưu metadata.
 - File thay đổi — `configs/camera.toml`, `scripts/capture.py`, `src/vision/acquisition.py`, `tests/test_capture.py`, `requirements.txt`, `.gitignore`, README, REPORT, PROGRESS.
@@ -43,13 +43,13 @@ python -m scripts.capture --verify
 - Kiểm tra lỗi · Camera 99 không mở được như dự kiến. Lỗi này thuộc lần thử riêng.
 - SYNTHETIC · `logs/day01-tests.log` — 8/8 kiểm thử đạt sau khi sửa đường dẫn log. Đã ghi và đọc lại PNG, CSV tạm. Cửa sổ ảnh đen mở được dù Qt cảnh báo thiếu plugin Wayland.
 - `logs/day01-environment.log` — Sandbox không thấy camera. Ubuntu bên ngoài thấy video0 và video1. Không có xung đột thư viện.
-- Kiểm tra thủ công · PENDING — Chưa có kết quả người dùng xác nhận về FPS preview, phím lưu/thoát, số ảnh mỗi nhóm, WD hoặc FOV.
-- Giới hạn — `--verify` báo thiếu `dataset/day01.csv`. Chưa thấy thư mục `dataset/` trong repo. Mục tiêu 10 ảnh thuộc 5 nhóm chưa được xác minh. Ảnh tạm của kiểm thử không tính vào kết quả thu ảnh.
+- Đã xóa 4 ảnh phiên trước và 2 ảnh lặp trong phiên mới, cập nhật manifest. `python -m scripts.capture --verify` PASS. [Webcam CSV](../../results/day01/webcam.csv) · 10/10 `PROD:A01:0001`. Chưa xác minh phần trăm sáng màn hình, khoảng cách theo cm và FOV.
+- CSV ghi mức xám trung bình và phương sai Laplacian trong vùng mã. Đây là mẫu đã chọn, không dùng để ước lượng tỷ lệ đọc chung.
 - Cần giải thích — Vì sao FOV thay đổi khi độ phân giải giữ nguyên? Khi nào phơi sáng dài gây nhòe? Vì sao FPS preview khác driver?
-- Việc tiếp theo — Chụp hai ảnh mỗi nhóm, thử phím S/Q/Esc, kiểm tra độ nét, FPS preview, WD và FOV rồi chạy `python -m scripts.capture --verify`.
+- Còn theo dõi lỗi Qt khi đóng cửa sổ.
 
 
-SYNTHETIC · 10 cặp QR Code và Data Matrix. Đọc lại đúng nội dung và định dạng 20/20 PNG và 20/20 nhãn trên PDF kết xuất ở 150 dpi. Chưa kiểm tra bản in hoặc màn hình qua webcam. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
+SYNTHETIC · 10 cặp QR Code và Data Matrix. Đọc lại đúng nội dung và định dạng 20/20 PNG và 20/20 nhãn trên PDF kết xuất ở 150 dpi. Chưa kiểm tra bản in. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
 
 <details>
 <summary>Mẫu ghi kết quả ngày tiếp theo</summary>

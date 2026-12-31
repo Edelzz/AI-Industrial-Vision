@@ -17,7 +17,7 @@ showed no video devices. Day 01 requires opening the webcam and testing OpenCV.
 
 ## Day 01 — Industrial Machine Vision & Image Acquisition · 2026-12-31
 
-**Day 01 · PENDING** — Camera 0 delivered 1280 × 720 at 10.0 FPS in a one-second probe without preview. Ten real samples pending.
+**Day 01 · PASS** — Verified 10 webcam frames at 1280 × 720 with one QR Code and one Data Matrix per group.
 
 - Objective — Capture controlled samples with metadata.
 - Files changed — `configs/camera.toml`, `scripts/capture.py`, `src/vision/acquisition.py`, `tests/test_capture.py`, `requirements.txt`, `.gitignore`, README, REPORT, PROGRESS.
@@ -43,13 +43,13 @@ python -m scripts.capture --verify
 - Negative test · Camera 99 failed to open as expected in a separate run.
 - SYNTHETIC · `logs/day01-tests.log` — 8/8 tests passed after fixing log paths. Temporary PNG and CSV round trips passed. A black test window opened despite a missing Qt Wayland plugin warning.
 - `logs/day01-environment.log` — Video devices were hidden in the sandbox. The host showed video0 and video1. No dependency conflicts.
-- Manual checks · PENDING — No user-confirmed preview FPS, save/quit keys, group counts, WD or FOV measurements are available.
-- Limitations — `--verify` reported missing `dataset/day01.csv`. No `dataset/` directory was present in the repository. The target of 10 images across five groups remains unverified. Temporary test images are excluded.
+- Removed four earlier frames and two repeat shots from the latest session and updated the manifest. `python -m scripts.capture --verify` PASS. [Webcam CSV](../../results/day01/webcam.csv) · 10/10 `PROD:A01:0001`. Screen brightness percentages, distances in cm and FOV remain unverified.
+- CSV records mean grayscale and Laplacian variance inside each symbol. This selected sample cannot establish a general read rate.
 - Explain how FOV changes at fixed resolution, why long exposures blur motion and why preview FPS can differ from driver FPS.
-- Next task — Take two images per group, test S/Q/Esc, review focus, preview FPS, WD and FOV, then run `python -m scripts.capture --verify`.
+- Follow up on the Qt window closure error.
 
 
-SYNTHETIC · 10 paired QR Code and Data Matrix labels. Format and payload matched for 20/20 PNGs and 20/20 PDF labels rendered at 150 dpi. Printed and on-screen webcam reads remain untested. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
+SYNTHETIC · 10 paired QR Code and Data Matrix labels. Format and payload matched for 20/20 PNGs and 20/20 PDF labels rendered at 150 dpi. Printed labels remain untested. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
 
 <details>
 <summary>Daily results template</summary>

@@ -12,7 +12,7 @@ thời gian xử lý tăng thêm?** Với nhãn rõ và đủ sáng, bộ giải
 trực tiếp. Khi mã chỉ chiếm một phần nhỏ trong ảnh hoặc bị nghiêng, dự án sẽ
 đo xem việc tìm và cắt riêng vùng mã có giúp đọc đúng nhiều sản phẩm hơn không.
 
-> **Day 01 · PENDING** — Camera 0 đạt 1280 × 720, 10,0 FPS khi đo khoảng một giây không mở preview. Chờ 10 ảnh thật.
+> **Day 01 · PASS** — Đã xác minh 10 ảnh webcam 1280 × 720, mỗi nhóm có một QR Code và một Data Matrix.
 
 ## Một lượt kiểm tra sản phẩm
 

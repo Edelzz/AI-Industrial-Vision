@@ -11,7 +11,7 @@ may read a clear, well-lit label directly. For a small or tilted code, the
 experiment will measure whether locating and cropping it first improves
 the number of correct reads.
 
-> **Day 01 · PENDING** — Camera 0 delivered 1280 × 720 at 10.0 FPS in a one-second probe without preview. Ten real samples pending.
+> **Day 01 · PASS** — Verified 10 webcam frames at 1280 × 720 with one QR Code and one Data Matrix per group.
 
 ## One product inspection
 
