@@ -12,10 +12,7 @@ thời gian xử lý tăng thêm?** Với nhãn rõ và đủ sáng, bộ giải
 trực tiếp. Khi mã chỉ chiếm một phần nhỏ trong ảnh hoặc bị nghiêng, dự án sẽ
 đo xem việc tìm và cắt riêng vùng mã có giúp đọc đúng nhiều sản phẩm hơn không.
 
-> **Tiến độ · Day 00** — Đã kiểm tra môi trường Python 3.12.3. Phiên kiểm tra
-> chưa thấy thiết bị video. Bước tiếp theo là thu ảnh webcam thật. Các chức năng
-> giải mã, AI, cơ sở dữ liệu và PLC dưới đây đang ở giai đoạn thiết kế.
-> Chưa có số liệu về độ chính xác hay tốc độ.
+> **Day 01 · PENDING** — Camera 0 đạt 1280 × 720, 10,0 FPS khi đo khoảng một giây không mở preview. Chờ 10 ảnh thật.
 
 ## Một lượt kiểm tra sản phẩm
 
@@ -82,19 +79,59 @@ Bản demo hướng tới chạy ngoại tuyến trên Ubuntu 24.04 sau khi chu�
 và mô hình. Kết quả webcam chỉ phản ánh điều kiện thử nghiệm. Dự án không
 kết nối dây chuyền thật hay chứng nhận chất lượng in mã theo tiêu chuẩn công nghiệp.
 
-## Chạy kiểm tra môi trường
+## Day 01 · Thu ảnh trên Ubuntu 24.04
 
-Từ thư mục gốc, dùng Python 3.12 có hỗ trợ `venv`. Bỏ qua lệnh đầu nếu
-đã tạo môi trường ảo.
+Dùng terminal trong phiên đồ họa Ubuntu, tại thư mục gốc của repo. Nếu chưa có
+`.venv`, tạo một lần bằng `python3 -m venv .venv`. Bật môi trường trong mỗi
+terminal mới. Chỉ cần cài gói lần đầu hoặc khi phiên bản thay đổi.
 
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
 python scripts/check_env.py
+python -m scripts.capture --probe
+python -m scripts.capture --camera 0 --width 1280 --height 720
 ```
 
-Script hiển thị phiên bản Python, hệ điều hành, dung lượng ổ đĩa còn trống
-và các thiết bị video nhìn thấy trong phiên hiện tại. Script chưa mở webcam.
+`--probe` đọc ảnh trong khoảng một giây, ghi thông số rồi đóng camera, không
+lưu ảnh. Lệnh cuối mở cửa sổ trực tiếp. Có thể bỏ các tùy chọn để dùng
+`configs/camera.toml`. Nếu camera không mở, đóng ứng dụng đang dùng webcam,
+kiểm tra công tắc riêng tư và `ls -l /dev/video*`. Thử `--camera 1 --probe`
+nếu có thiết bị tương ứng. Hai nút thiết bị có thể thuộc cùng một webcam.
+
+### Quy trình thu 10 ảnh
+
+Cố định laptop và dùng một nhãn giả lập. Giữ mặt nhãn song song với camera.
+Chọn vị trí chuẩn mà nhãn rõ nét, đánh dấu khoảng cách bằng thước nếu có.
+Giữ nguyên khoảng cách ở nhóm 1–3 và giữ ánh sáng bình thường ở nhóm 1, 4, 5.
+Dùng đèn chiếu vào nhãn, tránh chiếu thẳng vào ống kính.
+
+| Phím | Ánh sáng | Khoảng cách | Số ảnh tối thiểu |
+| --- | --- | --- | --- |
+| 1 | Bình thường | Chuẩn | 2 |
+| 2 | Thiếu sáng | Chuẩn | 2 |
+| 3 | Sáng mạnh | Chuẩn | 2 |
+| 4 | Bình thường | Gần hơn | 2 |
+| 5 | Bình thường | Xa hơn | 2 |
+
+1. Chỉnh cảnh thật rồi nhấn phím nhóm trong cửa sổ camera. Phím chỉ gắn nhãn,
+   không điều khiển đèn hay thay đổi tiêu cự. Đợi độ sáng và nét ổn định.
+2. Nhấn **S** một lần cho mỗi ảnh. Dịch nhãn nhẹ sang bên giữa hai lần,
+   tránh giữ phím. Kiểm tra tên nhóm và số ảnh của phiên hiện tại.
+3. Nhấn **Q** hoặc **Esc** để thoát. Chạy các lệnh dưới đây.
+
+```bash
+python -m scripts.capture --verify
+python -m unittest discover -s tests -v
+```
+
+Ảnh PNG gốc nằm trong `dataset/raw/<session_id>/`. Mỗi dòng `dataset/day01.csv`
+gồm ID, thời điểm nhận ảnh UTC, chiều rộng và cao thực tế, camera index,
+ánh sáng, khoảng cách, đường dẫn tương đối từ `dataset/` và ID phiên.
+`logs/day01.log` ghi cấu hình, FPS, lần lưu và lỗi. Chỉ chạy một phiên ghi
+tại một thời điểm. Bộ kiểm tra đọc lại ảnh của **tất cả phiên**, đối chiếu
+kích thước, ID, đường dẫn và số ảnh mỗi nhóm. Hãy tự xem lại độ nét và
+điều kiện thật. Hai ảnh gần nhau trong cùng phiên có thể rất giống nhau.
 
 ## Tài liệu và kết quả
 

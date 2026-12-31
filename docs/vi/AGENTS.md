@@ -24,6 +24,8 @@ Mục tiêu: xây dựng prototype đọc QR Code và Data Matrix từ webcam, s
 7. Cập nhật docs/vi/PROGRESS.md một lần: ngày, task, file sửa, lệnh kiểm thử, kết quả/path bằng chứng, vấn đề còn tồn tại, việc tiếp theo. Gửi tóm tắt cho mentor theo mẫu bên dưới. Không ghi lại lịch sử dài dòng.
 8. Không commit/push, thay đổi phạm vi hoặc xóa dữ liệu của người dùng khi chưa được yêu cầu. Không tạo phiên bản v2/v3 dư thừa.
 
+9. Chỉ commit kết quả vào Git cục bộ sau mỗi đợt thực nghiệm. Người dùng tự push. Đưa hai bản REPORT.md, PROGRESS.md và các bảng số liệu, biểu đồ, log đã kiểm tra trong `results/<run_id>/` lên Git. Loại thông tin cá nhân và đường dẫn riêng khỏi bản công bố. Giữ PROJECT_PLAN.md, ảnh webcam gốc và log chưa rà soát ở máy cá nhân. Chỉ đưa các thay đổi liên quan vào commit.
+
 ## 4. Quy tắc kỹ thuật và chất lượng
 - Làm baseline ZXing trước AI; AI chỉ định vị mã, không tự sinh payload. Mọi phương pháp dùng cùng decoder, test set, ground truth và quy tắc tính metrics. Đọc nội dung từ chính mã, không suy đoán.
 - PASS = đọc được chính xác theo quy tắc kiểm tra sản phẩm; FAIL = đọc được nhưng không hợp lệ; NO_READ = không đọc được; ERROR = lỗi hệ thống. Không cho PASS khi lỗi, timeout, kết quả mâu thuẫn hoặc nhiều mã không rõ mục tiêu.

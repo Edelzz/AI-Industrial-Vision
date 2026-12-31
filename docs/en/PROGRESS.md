@@ -2,20 +2,10 @@
 
 [Tiếng Việt](../vi/PROGRESS.md) · English
 
-## 2026-12-31 — Repository setup
+## 2026-12-31
 
-**PASS** for Python setup. **PENDING** for Day 01.
+**Day 01 · PENDING** — Camera 0 delivered 1280 × 720 at 10.0 FPS in a one-second probe without preview. Ten real samples pending.
 
-- Added AGENTS.md, PROJECT_PLAN.md, README.md, .gitignore, requirements.txt,
-  scripts/check_env.py and this checkpoint.
-- `.venv/bin/python scripts/check_env.py` returned 0 with Python 3.12.3,
-  165.2 GiB free and no visible video devices.
-- `/usr/bin/python3 scripts/check_env.py` returned 1 outside the environment as expected.
-- `.venv/bin/python -m pip check` found no conflicts. OpenCV is pending.
-- `git check-ignore` confirmed exclusions for the virtual environment, raw images,
-  .env and ONNX models.
+- [Camera log](../../results/day01/camera.log) — The 15:14:35 session recorded 25 loop measurements at 1280 × 720 (24 at 10.0 FPS and one at 10.1 FPS). Qt reported `NULL guiReceiver` while checking window visibility at the end. Window closure needs retesting.
 
-Next, check camera access on the host, test OpenCV and implement the capture CLI
-for Day 01 in the local project plan.
-
-Bilingual documentation and the [Day 00 report](REPORT.md) are ready.
+8/8 automated tests passed. `python -m scripts.capture --verify` reported missing `dataset/day01.csv`. Preview FPS and real image counts remain unconfirmed. Reconcile user results with the CSV and `logs/day01.log` when available. [Changed files, commands and evidence](REPORT.md).

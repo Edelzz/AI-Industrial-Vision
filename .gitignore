@@ -43,3 +43,9 @@ dataset/**/*.png
 # Local project plans in any language
 PROJECT_PLAN.md
 PROJECT_PLAN.*.md
+
+# Day 01 local webcam manifest (contains session-specific paths)
+/dataset/day01.csv
+
+# Reviewed experiment logs for publication
+!/results/**/*.log

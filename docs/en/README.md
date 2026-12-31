@@ -11,9 +11,7 @@ may read a clear, well-lit label directly. For a small or tilted code, the
 experiment will measure whether locating and cropping it first improves
 the number of correct reads.
 
-> **Day 00** — Python 3.12.3 passed setup checks. No video device was visible
-> in the session. Webcam capture is next. Decoding, AI, storage and PLC integration
-> are planned. Accuracy and speed have yet to be measured.
+> **Day 01 · PENDING** — Camera 0 delivered 1280 × 720 at 10.0 FPS in a one-second probe without preview. Ten real samples pending.
 
 ## One product inspection
 
@@ -80,39 +78,85 @@ Ubuntu 24.04 once dependencies and models are available. Webcam measurements
 apply only to the tested conditions. The project excludes live production
 equipment and industrial print quality certification.
 
-## Getting started on Ubuntu 24.04
+## Day 01 · Image acquisition on Ubuntu 24.04
 
-Use Python 3.12 with venv support. From the repository root, create the
-environment once per machine.
-
-```bash
-python3 -m venv .venv
-```
-
-In each new terminal, run both commands.
+Open a terminal in the Ubuntu desktop session at the repository root. Create
+the environment once with `python3 -m venv .venv` if needed. Activate it in
+each new terminal. Install packages only on setup or when versions change.
 
 ```bash
 source .venv/bin/activate
+python -m pip install -r requirements.txt
 python scripts/check_env.py
+python -m scripts.capture --probe
+python -m scripts.capture --camera 0 --width 1280 --height 720
 ```
 
-The script reports Python, OS, free disk space and visible video devices.
-Exit code 0 confirms Python 3.12 or later in a virtual environment. It does
-not open the webcam. If you see `none visible`, run `ls -l /dev/video*` on
-the Ubuntu host with the camera.
+The probe reads frames for about a second, logs measurements and closes the
+camera without saving images. The last command opens the live preview. Omit
+options to use `configs/camera.toml`. If opening fails, close competing apps,
+check privacy controls and run `ls -l /dev/video*`. Try `--camera 1 --probe`
+if available. Multiple device nodes can belong to one webcam.
 
-Setup uses the standard library. Once tested packages appear in
-[requirements.txt](../../requirements.txt), run `python -m pip install -r requirements.txt`
-inside the environment.
+### Collecting ten images
 
-## Starting Day 01
+Fix the laptop in place. Use one fictional label parallel to the camera.
+Choose a sharp reference position and mark the distance with a ruler if
+available. Keep distance fixed for groups 1–3 and lighting fixed for groups
+1, 4 and 5. Illuminate the label and avoid aiming lights into the lens.
 
-Open the webcam, record actual resolution and FPS, and save 10 images at
-different lighting levels and distances with a manifest. Keep originals
-in `dataset/raw/` locally and use fictional product labels.
+| Key | Lighting | Distance | Minimum images |
+| --- | --- | --- | --- |
+| 1 | Normal | Standard | 2 |
+| 2 | Low | Standard | 2 |
+| 3 | Bright | Standard | 2 |
+| 4 | Normal | Near | 2 |
+| 5 | Normal | Far | 2 |
 
-- [Progress and next steps](PROGRESS.md)
-- [Codex collaboration guide](AGENTS.md)
+1. Adjust the scene and select its group in the preview. Keys only tag frames.
+   Wait for exposure and focus to settle.
+2. Tap **S** once per image. Shift the label sideways slightly between shots.
+   Check the displayed group and current session count.
+3. Press **Q** or **Esc** to exit and run the checks.
+
+```bash
+python -m scripts.capture --verify
+python -m unittest discover -s tests -v
+```
+
+Original PNGs go to `dataset/raw/<session_id>/`. Each `dataset/day01.csv`
+row records ID, UTC receipt time, actual width and height, camera index,
+lighting, distance, image path relative to `dataset/` and session ID.
+`logs/day01.log` records settings, FPS, saves and errors. Run one writer at
+a time. Verification reopens images across **all sessions** and checks sizes,
+IDs, paths and group counts. Review focus and actual conditions manually.
+Shots within a session may be near duplicates.
+
+### From sensor to saved image
+
+- **Image Acquisition** converts light into digital frames. In `scripts/capture.py`,
+  `VideoCapture` opens the device and `read()` returns a status and pixel array.
+  The `finally` block releases the device even on a read failure.
+- **Camera Resolution** measures width × height in pixels. `cap.set()` requests
+  dimensions. `frame.shape[:2]` reports actual height then width. Drawing on
+  `frame.copy()` keeps overlays out of the original image.
+- **Frames Per Second (FPS)** measures frame intervals per second using
+  `perf_counter()`. Display and PNG writes can reduce loop FPS. The device
+  reports its own value as `driver_fps`.
+- **Field of View (FOV)** describes the visible area at the object plane.
+  Place a ruler across the label plane. Divide horizontal pixels by visible
+  width in mm to estimate pixels/mm at that plane.
+- **Working Distance (WD)** runs from the front of the lens to the object.
+  Moving farther away usually increases visible width and shrinks the code
+  in pixels at fixed resolution. Record measured WD and FOV for mentor review.
+- **Exposure Time** is the light collection interval. During a long exposure,
+  a moving point can cross several pixels and appear blurred.
+- **Rolling Shutter** exposes rows at staggered times and can skew moving
+  labels. **Global Shutter** exposes rows together but long exposures can
+  still blur motion. This webcam's shutter type is unverified.
+
+`src/vision/acquisition.py` encodes and saves the PNG before appending its
+CSV row. UTC records software receipt time, which may differ from sensor exposure.
 
 ## Bilingual reports
 

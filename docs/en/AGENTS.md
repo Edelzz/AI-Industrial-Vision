@@ -39,6 +39,8 @@ the local `docs/en/PROJECT_PLAN.md` and [current progress](PROGRESS.md).
 8. Obtain a request before committing, pushing, changing scope or deleting
    user data. Avoid redundant versions.
 
+9. Commit results locally after each experiment. Leave all pushes to the user. Include both REPORT.md and PROGRESS.md language pairs and reviewed metrics, charts and logs under `results/<run_id>/`. Remove personal information and private paths from published copies. Keep PROJECT_PLAN.md, raw webcam images and unreviewed logs local. Stage only relevant changes.
+
 ## 4. Engineering and documentation
 
 - Establish ZXing first. AI only locates codes. Share the decoder, test set,

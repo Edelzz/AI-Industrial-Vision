@@ -2,19 +2,10 @@
 
 Tiếng Việt · [English](../en/PROGRESS.md)
 
-## 2026-12-31 — Chuẩn bị repo
+## 2026-12-31
 
-**PASS** cho bước thiết lập Python. **PENDING** cho Day 01.
+**Day 01 · PENDING** — Camera 0 đạt 1280 × 720, 10,0 FPS khi đo khoảng một giây không mở preview. Chờ 10 ảnh thật.
 
-- Đã đưa AGENTS.md và PROJECT_PLAN.md vào repo, tạo README.md, .gitignore,
-  requirements.txt, scripts/check_env.py và trang này.
-- `.venv/bin/python scripts/check_env.py` trả về 0 với Python 3.12.3,
-  ổ đĩa còn 165,2 GiB. Phiên này không thấy thiết bị video.
-- `/usr/bin/python3 scripts/check_env.py` trả về 1 ngoài môi trường ảo như dự kiến.
-- `.venv/bin/python -m pip check` không phát hiện xung đột. Chưa cài OpenCV.
-- `git check-ignore` xác nhận bỏ qua môi trường ảo, ảnh gốc, .env và model ONNX.
+- [Camera log](../../results/day01/camera.log) — Phiên 15:14:35 ghi 25 mẫu tốc độ vòng lặp ở 1280 × 720 (24 mẫu 10,0 FPS và 1 mẫu 10,1 FPS). Cuối phiên, Qt báo lỗi `NULL guiReceiver` khi kiểm tra trạng thái cửa sổ. Cần kiểm tra lại thao tác đóng cửa sổ.
 
-Tiếp theo, kiểm tra quyền truy cập webcam trên máy chủ, thử OpenCV và xây dựng
-CLI chụp ảnh theo Day 01 trong kế hoạch trên máy.
-
-Đã thiết lập tài liệu và [báo cáo Day 00](REPORT.md) bằng hai ngôn ngữ.
+8/8 kiểm thử tự động đạt. `python -m scripts.capture --verify` báo thiếu `dataset/day01.csv`. Chưa xác nhận FPS preview hoặc số ảnh thực tế. Đối chiếu kết quả người dùng với CSV và `logs/day01.log` khi có dữ liệu. [File đã sửa, lệnh và bằng chứng](REPORT.md).
