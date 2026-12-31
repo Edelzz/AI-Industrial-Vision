@@ -1,5 +1,7 @@
 """Run from the project root with python -m scripts.capture."""
 import argparse
+from contextlib import contextmanager
+from collections.abc import Iterator
 from datetime import datetime, timezone
 import logging
 from pathlib import Path
@@ -16,15 +18,33 @@ DATA = ROOT / "dataset"
 WINDOW = "Day 01"
 
 
-def capture(camera: int, width: int, height: int, probe: bool = False) -> None:
-    session = uuid4().hex
-    logging.info("session=%s camera=%d requested=%dx%d", session, camera, width, height)
+@contextmanager
+def open_camera(camera: int, width: int, height: int) -> Iterator[cv2.VideoCapture]:
     cap = cv2.VideoCapture(camera, cv2.CAP_V4L2)
     try:
         if not cap.isOpened():
             raise OSError(f"Cannot open /dev/video{camera}. Check device, permissions and other apps.")
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+        yield cap
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
+
+
+def closed(window: str) -> bool:
+    try:
+        return cv2.getWindowProperty(window, cv2.WND_PROP_VISIBLE) < 1
+    except cv2.error as exc:
+        if "NULL guiReceiver" in str(exc):
+            return True
+        raise
+
+
+def capture(camera: int, width: int, height: int, probe: bool = False) -> None:
+    session = uuid4().hex
+    logging.info("session=%s camera=%d requested=%dx%d", session, camera, width, height)
+    with open_camera(camera, width, height) as cap:
         start = None
         frames = 0
         fps = "..."
@@ -64,7 +84,7 @@ def capture(camera: int, width: int, height: int, probe: bool = False) -> None:
                                 cv2.FONT_HERSHEY_SIMPLEX, min(0.6, w / 650), color, thickness)
             cv2.imshow(WINDOW, preview)
             key = cv2.waitKey(1) & 0xFF
-            if key in (27, ord("q"), ord("Q")) or cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+            if key in (27, ord("q"), ord("Q")) or closed(WINDOW):
                 break
             if ord("1") <= key <= ord("5"):
                 group = key - ord("1")
@@ -72,10 +92,7 @@ def capture(camera: int, width: int, height: int, probe: bool = False) -> None:
                 path = save_frame(DATA, frame, camera, session, CONDITIONS[group], timestamp)
                 saved[group] += 1
                 logging.info("saved=%s lighting=%s distance=%s", path.relative_to(DATA), lighting, distance)
-    finally:
-        cap.release()
-        if not probe:
-            cv2.destroyAllWindows()
+
 
 
 def main() -> int:

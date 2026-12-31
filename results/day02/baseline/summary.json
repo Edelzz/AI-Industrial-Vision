@@ -1,0 +1,38 @@
+{
+  "clean": {
+    "images": 20,
+    "positives": 20,
+    "decoded": 20,
+    "correct": 20,
+    "read_success_rate": 1.0,
+    "decoding_accuracy": 1.0,
+    "wrong_decode_rate": 0.0,
+    "average_decode_ms": 2.2180648,
+    "average_latency_ms": 2.2800811,
+    "expected_status_matches": 20
+  },
+  "additional": {
+    "images": 5,
+    "positives": 3,
+    "decoded": 3,
+    "correct": 3,
+    "read_success_rate": 1.0,
+    "decoding_accuracy": 1.0,
+    "wrong_decode_rate": 0.0,
+    "average_decode_ms": 2.449145,
+    "average_latency_ms": 2.5096198,
+    "expected_status_matches": 5
+  },
+  "webcam_replay": {
+    "images": 10,
+    "positives": 10,
+    "decoded": 10,
+    "correct": 10,
+    "read_success_rate": 1.0,
+    "decoding_accuracy": 1.0,
+    "wrong_decode_rate": 0.0,
+    "average_decode_ms": 5.1561718,
+    "average_latency_ms": 5.2073764,
+    "expected_status_matches": 10
+  }
+}

@@ -12,7 +12,74 @@ thời gian xử lý tăng thêm?** Với nhãn rõ và đủ sáng, bộ giải
 trực tiếp. Khi mã chỉ chiếm một phần nhỏ trong ảnh hoặc bị nghiêng, dự án sẽ
 đo xem việc tìm và cắt riêng vùng mã có giúp đọc đúng nhiều sản phẩm hơn không.
 
-> **Day 01 · PASS** — Đã xác minh 10 ảnh webcam 1280 × 720, mỗi nhóm có một QR Code và một Data Matrix.
+> **Day 02 · PASS** — Method A đọc đúng 20/20 ảnh sạch, 10/10 ảnh webcam đã chọn và cả hai nhãn trực tiếp.
+
+## Day 02 · Method A — Đọc trực tiếp bằng ZXing-C++
+
+| QR Code | Data Matrix ECC 200 |
+| --- | --- |
+| ![QR](results/day02/samples/QR-01.png) | ![DM](results/day02/samples/DM-01.png) |
+| Ba dấu vuông ở góc | Hai cạnh liền tạo chữ L |
+
+Hai mã cùng chứa `PROD:A01:0001`. Tìm ba ô vuông lớn trên QR và lần theo
+hai cạnh đen liền của Data Matrix. Đó là **Finder Pattern**, dấu định vị giúp
+xác định hướng. Các ô đen trắng xen kẽ của **Timing Pattern** cho biết nhịp lưới.
+Trên QR chúng nối các dấu góc, trên Data Matrix chúng nằm ở hai cạnh còn lại.
+
+- **1D Barcode** biểu diễn dữ liệu bằng bề rộng vạch và khoảng trống theo một chiều.
+  **2D Barcode** dùng lưới ô theo hai chiều. Mỗi ô là một **Module**. **Module Size**
+  là cạnh ô, có thể đo bằng mm trên nhãn hoặc pixel trên ảnh. Đưa nhãn ra xa
+  làm số pixel mỗi ô giảm.
+- **Quiet Zone** là khoảng trống bao quanh mã. Khi in, giữ ít nhất bốn module
+  mỗi phía cho QR chuẩn và một module cho Data Matrix. Đừng cắt sát phần đen.
+- **QR Code Structure** gồm dấu định vị, nhịp lưới, thông tin định dạng và vùng
+  dữ liệu kèm mã sửa lỗi. Một số phiên bản có thêm dấu căn chỉnh.
+  **Data Matrix ECC 200 Structure** có biên chữ L, hai cạnh xen kẽ và vùng dữ liệu.
+  Mã lớn có thể chia thành nhiều vùng.
+- **Encoding** biến chuỗi thành các ô theo quy tắc của từng loại mã.
+  **Detection** tìm vị trí và hướng. **Recognition** nhận biết loại mã và đọc nó.
+  **Decoding** khôi phục nội dung. **Error Correction** dùng phần dư Reed–Solomon
+  để sửa một lượng lỗi giới hạn. Nếu không định vị được lưới hoặc quá nhiều
+  ký hiệu hỏng, bộ giải mã vẫn có thể thất bại.
+- Trong nhà máy, QR có thể liên kết thùng hàng với phiếu sản xuất, còn Data Matrix
+  có thể ghi số sê-ri trên linh kiện nhỏ. **Direct Part Marking (DPM)** là khắc
+  laser hoặc đột chấm trực tiếp lên chi tiết. Thí nghiệm màn hình chưa đánh giá DPM.
+
+### Chạy từng lệnh từ thư mục gốc
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.day02_samples
+python -m scripts.decode --image results/day02/samples/QR-01.png --output example.png
+python -m scripts.decode --webcam --check-pair --seconds 90
+python -m scripts.decode --webcam
+python -m unittest discover -s tests -v
+python -m scripts.benchmark_a --out results/day02/run_02
+```
+
+Nếu máy mới chưa có môi trường, chạy `python3 -m venv .venv` trước. Chọn đường
+dẫn mới cho ảnh kết quả và thư mục mỗi lần đo để tránh ghi đè. Thêm `--replay`
+vào lệnh benchmark khi có đủ ảnh gốc Day 01. Dùng hai ảnh phía trên, hiển thị
+từng ảnh trên điện thoại hoặc in trên giấy. Giữ đủ viền trắng, tránh chói và
+đợi PASS trước khi đổi nhãn. Chế độ `--check-pair` tự đóng khi đủ hai loại mã
+đúng chuỗi đã biết. Khi chạy `--webcam` thông thường, nhấn S để ghi kết quả
+vào `logs/day02-live.jsonl`, Q hoặc Esc để thoát. Chỉ dùng nhãn giả lập.
+
+### Đọc mã nguồn
+
+1. `scripts/day02_samples.py` tạo nhãn và kiểm tra round-trip sau khi ghi PNG.
+   SKU luân phiên A01–A03. Phép xoay 90° chỉ tạo mẫu thử.
+2. `src/vision/decoder.py` chuyển ảnh BGR gốc thẳng vào ZXing, lấy mọi polygon
+   QR/Data Matrix và đo thời gian. Không có mã trả NO_READ màu vàng. Nhiều mã
+   hoặc lỗi trả ERROR màu đỏ kèm lý do. Lỗi mở camera xuất JSON ở terminal.
+3. `src/vision/validation.py` kiểm tra đúng chuỗi `PROD:<SKU>:<4 chữ số>` và
+   danh sách A01–A03. Hợp lệ trả PASS xanh lá. Sai định dạng hoặc SKU trả FAIL đỏ.
+4. `scripts/decode.py` dùng lại camera Day 01, vẽ lên bản sao. `scripts/benchmark_a.py`
+   đối chiếu loại mã và nội dung với manifest. Giữ nguyên ảnh và quy tắc này
+   khi so sánh các phương pháp sau.
+
+[ZXing-C++ Python](https://github.com/zxing-cpp/zxing-cpp/tree/master/wrappers/python) · [DENSO WAVE QR](https://www.qrcode.com/en/howto/code.html) · [GS1 2D](https://ref.gs1.org/guidelines/2d-in-retail/)
 
 ## Một lượt kiểm tra sản phẩm
 

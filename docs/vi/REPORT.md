@@ -51,6 +51,63 @@ python -m scripts.capture --verify
 
 SYNTHETIC · 10 cặp QR Code và Data Matrix. Đọc lại đúng nội dung và định dạng 20/20 PNG và 20/20 nhãn trên PDF kết xuất ở 150 dpi. Chưa kiểm tra bản in. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
 
+## Day 02 — QR Code & Data Matrix Recognition · 2026-12-31
+
+> **Day 02 · PASS** — Method A đọc đúng 20/20 ảnh sạch, 10/10 ảnh webcam đã chọn và cả hai nhãn trực tiếp.
+
+Mục tiêu — Đo Method A độc lập với kiểm tra SKU.
+
+File thay đổi — `scripts/capture.py`, `scripts/day02_samples.py`,
+`scripts/decode.py`, `scripts/benchmark_a.py`, `src/vision/decoder.py`,
+`src/vision/validation.py`, `tests/test_method_a.py`, requirements, README, REPORT, PROGRESS.
+
+### Lệnh đã chạy
+
+```bash
+source .venv/bin/activate
+python -m scripts.capture --verify
+python -m pip check
+python -m scripts.day02_samples
+python -m scripts.decode --webcam --check-pair --seconds 90
+python -m scripts.decode --webcam --camera 99 --seconds 1
+python -m scripts.decode --image results/day02/samples/QR-01.png --output results/day02/preview.png
+python -m scripts.benchmark_a --replay --out results/day02/baseline
+python -m unittest discover -s tests -v
+```
+
+### Kết quả đo
+
+| Nhóm | n | Read success | Accuracy | Wrong decode | Mean decode (ms) | Mean total (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SYNTHETIC · clean | 20 | 100% | 100% | 0% | 2.218 | 2.280 |
+| REAL · replay | 10 | 100% | 100% | 0% | 5.156 | 5.207 |
+
+[CSV](../../results/day02/baseline/method_a.csv) · [JSON](../../results/day02/baseline/summary.json) · [Synthetic](../../results/day02/manifest.csv) · [Replay](../../results/day02/replay.csv) · [Live](../../results/day02/live.jsonl) · [Tests](../../results/day02/tests.log) · [Preview](../../results/day02/preview.png)
+
+Ubuntu 24.04.5 · i5-1240P · Python 3.12.3 · zxing-cpp 3.2.3 · OpenCV 4.14.0
+(4 threads) · NumPy 2.6.0 · Pillow 13.0.0 · Git base 9192fdb + Day 02 · seed N/A.
+
+Ba lần làm nóng mỗi manifest, một lần đo mỗi ảnh ở kích thước gốc.
+Thời gian tổng bắt đầu khi nhận frame, kết thúc khi có quyết định, không tính
+đọc đĩa, chờ camera, vẽ và ghi log. Tử số đọc đúng yêu cầu khớp cả loại và chuỗi.
+Read Success Rate chia số đúng cho tất cả ảnh có một mã. Decoding Accuracy chia
+số đúng cho số ảnh có một mã trả về payload. Wrong Decode Rate chia số sai cho
+tất cả ảnh có một mã. Mẫu số 0 ghi NA.
+
+- SYNTHETIC · 10 QR và 10 DM sạch. 5/5 ca bổ sung đúng trạng thái. Ảnh trắng
+  NO_READ, sai cú pháp và SKU đều FAIL dù đọc đúng, xoay 90° PASS, hai mã ERROR.
+  14/14 kiểm thử đạt. Camera 99 trả ERROR.
+- REAL · Replay dùng 10 ảnh đã chọn, 1280 × 720. Nhãn chuẩn từ QR-01 và DM-01,
+  dựa vào thứ tự chụp QR trước. Đây là tập phát triển, không dùng làm test độc lập.
+- REAL · Trực tiếp camera 0, cấu hình 1280 × 720. DM frame 81 mất 8,006 ms giải mã
+  và 8,236 ms tổng. QR frame 134 mất 14,810 ms và 14,935 ms. Cả hai trả
+  `PROD:A01:0001`. Chỉ ghi lần khớp đầu tiên mỗi loại nên không tính tỷ lệ live.
+- Giới hạn và kiểm tra thủ công — Không còn mục bắt buộc cho Day 02. Qt cảnh báo
+  thiếu plugin Wayland nhưng cửa sổ chạy được. Lỗi đóng cửa sổ cũ có kiểm thử
+  mô phỏng, chưa thử lại nút X. Không đánh giá DPM hoặc chứng nhận chất lượng.
+- Cần giải thích — Vì sao đọc đúng vẫn FAIL? Finder Pattern khác nhau thế nào?
+  Khi nào ECC không đủ? Bước tiếp theo là giữ nguyên baseline và chờ xác nhận.
+
 <details>
 <summary>Mẫu ghi kết quả ngày tiếp theo</summary>
 

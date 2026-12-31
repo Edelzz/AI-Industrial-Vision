@@ -51,6 +51,63 @@ python -m scripts.capture --verify
 
 SYNTHETIC · 10 paired QR Code and Data Matrix labels. Format and payload matched for 20/20 PNGs and 20/20 PDF labels rendered at 150 dpi. Printed labels remain untested. [CSV](../../results/day01/labels/manifest.csv) · `python -m scripts.generate_labels`
 
+## Day 02 — QR Code & Data Matrix Recognition · 2026-12-31
+
+> **Day 02 · PASS** — Method A read 20/20 clean images, 10/10 selected webcam images and both live labels correctly.
+
+Objective — Measure direct decoding independently of SKU validation.
+
+Files changed — `scripts/capture.py`, `scripts/day02_samples.py`,
+`scripts/decode.py`, `scripts/benchmark_a.py`, `src/vision/decoder.py`,
+`src/vision/validation.py`, `tests/test_method_a.py`, requirements, README, REPORT, PROGRESS.
+
+### Commands run
+
+```bash
+source .venv/bin/activate
+python -m scripts.capture --verify
+python -m pip check
+python -m scripts.day02_samples
+python -m scripts.decode --webcam --check-pair --seconds 90
+python -m scripts.decode --webcam --camera 99 --seconds 1
+python -m scripts.decode --image results/day02/samples/QR-01.png --output results/day02/preview.png
+python -m scripts.benchmark_a --replay --out results/day02/baseline
+python -m unittest discover -s tests -v
+```
+
+### Measurements
+
+| Group | n | Read success | Accuracy | Wrong decode | Mean decode (ms) | Mean total (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SYNTHETIC · clean | 20 | 100% | 100% | 0% | 2.218 | 2.280 |
+| REAL · replay | 10 | 100% | 100% | 0% | 5.156 | 5.207 |
+
+[CSV](../../results/day02/baseline/method_a.csv) · [JSON](../../results/day02/baseline/summary.json) · [Synthetic](../../results/day02/manifest.csv) · [Replay](../../results/day02/replay.csv) · [Live](../../results/day02/live.jsonl) · [Tests](../../results/day02/tests.log) · [Preview](../../results/day02/preview.png)
+
+Ubuntu 24.04.5 · i5-1240P · Python 3.12.3 · zxing-cpp 3.2.3 · OpenCV 4.14.0
+(4 threads) · NumPy 2.6.0 · Pillow 13.0.0 · Git base 9192fdb + Day 02 · seed N/A.
+
+Three warmups per manifest, one measurement per original image. Total latency
+runs from frame receipt through decision, excluding disk I/O, camera wait, drawing
+and logging. Correct reads match format and payload. Read success and wrong
+decode rates divide correct and wrong reads respectively by all single-target
+images. Accuracy divides correct reads by single-target images returning a
+payload. Zero denominators yield NA.
+
+- SYNTHETIC · 10 clean QR and 10 clean DM. All five extra cases matched. Blank
+  NO_READ, malformed and unknown SKU FAIL despite correct decoding, 90° rotation
+  PASS and two codes ERROR. Tests 14/14 passed. Camera 99 returned ERROR.
+- REAL · Ten selected 1280 × 720 replays use the QR-01 and DM-01 phone labels
+  and the declared QR-first order. These are development samples only.
+- REAL · Camera 0 requested 1280 × 720. DM frame 81 took 8.006 ms to decode and
+  8.236 ms total. QR frame 134 took 14.810 and 14.935 ms. Both returned
+  `PROD:A01:0001`. Only first matches were logged, so no live rate is reported.
+- Manual checks and limits — No required Day 02 checks remain. The Qt Wayland
+  warning did not prevent display. The earlier window-close issue has a simulated
+  regression test. The X button remains untested. DPM and grading are out of scope.
+- Explain why a correct read can fail validation, compare finder patterns and
+  describe ECC limits. Next, retain this baseline and await confirmation.
+
 <details>
 <summary>Daily results template</summary>
 

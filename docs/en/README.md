@@ -11,7 +11,72 @@ may read a clear, well-lit label directly. For a small or tilted code, the
 experiment will measure whether locating and cropping it first improves
 the number of correct reads.
 
-> **Day 01 · PASS** — Verified 10 webcam frames at 1280 × 720 with one QR Code and one Data Matrix per group.
+> **Day 02 · PASS** — Method A read 20/20 clean images, 10/10 selected webcam images and both live labels correctly.
+
+## Day 02 · Method A — Direct decoding with ZXing-C++
+
+| QR Code | Data Matrix ECC 200 |
+| --- | --- |
+| ![QR](../../results/day02/samples/QR-01.png) | ![DM](../../results/day02/samples/DM-01.png) |
+| Three corner targets | Two solid edges form an L |
+
+Both labels encode `PROD:A01:0001`. Locate the three large QR squares and
+the solid L on Data Matrix. These **Finder Patterns** establish orientation.
+The alternating **Timing Pattern** sets grid spacing between the QR targets
+or on the two remaining Data Matrix edges.
+
+- **1D barcodes** encode data through bar and space widths along one axis.
+  **2D barcodes** use a grid. **Module Size** is the width of a cell in mm
+  on the label or pixels in the frame. More distance means fewer pixels per cell.
+- Keep a clear **Quiet Zone** of at least four modules per side for standard
+  QR and one for Data Matrix. Leave the white border intact when printing.
+- **QR Code structure** includes finder and timing patterns, format information,
+  data and correction symbols. Some versions add alignment patterns.
+  **Data Matrix ECC 200** uses an L border, alternating edges and one or
+  more data regions.
+- **Encoding** maps a string to cells. **Detection** locates and orients a code.
+  **Recognition** identifies and reads it. **Decoding** recovers the payload.
+  Reed–Solomon **Error Correction** can repair limited symbol damage. It cannot
+  guarantee recovery with lost grid geometry or excessive corruption.
+- A QR label can link a carton to a work order. Data Matrix can identify a
+  small serialized part. **Direct Part Marking (DPM)** uses techniques such
+  as laser engraving or dot peening on the part itself. Screen tests exclude DPM.
+
+### Run each command from the repository root
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.day02_samples
+python -m scripts.decode --image results/day02/samples/QR-01.png --output example.png
+python -m scripts.decode --webcam --check-pair --seconds 90
+python -m scripts.decode --webcam
+python -m unittest discover -s tests -v
+python -m scripts.benchmark_a --out results/day02/run_02
+```
+
+Create a missing environment with `python3 -m venv .venv`. Choose new output
+names on reruns. Add `--replay` to the benchmark when the original Day 01
+files are available. Present the two labels above separately on a phone or
+paper. Keep the white border visible, avoid glare and wait for PASS before
+switching. The pair check exits after both known targets. In ordinary webcam
+mode press S to record a result in `logs/day02-live.jsonl`, Q or Esc to exit.
+Use fictional data only.
+
+### Code guide
+
+1. `scripts/day02_samples.py` creates PNGs and verifies saved pixels by round
+   trip. SKUs cycle through A01–A03. Rotation only creates a test fixture.
+2. `src/vision/decoder.py` passes BGR pixels directly to ZXing, collects all
+   QR/Data Matrix polygons and records time. No detection gives yellow NO_READ.
+   Ambiguity and faults give red ERROR with a reason. Open failures print JSON.
+3. `src/vision/validation.py` requires `PROD:<SKU>:<4 digits>` and A01–A03.
+   Valid products show green PASS. Bad syntax or SKU gives red FAIL.
+4. `scripts/decode.py` reuses Day 01 capture and draws on a copy.
+   `scripts/benchmark_a.py` compares both type and content with the manifest.
+   Reuse these inputs and rules in later comparisons.
+
+[ZXing-C++ Python](https://github.com/zxing-cpp/zxing-cpp/tree/master/wrappers/python) · [DENSO WAVE QR](https://www.qrcode.com/en/howto/code.html) · [GS1 2D](https://ref.gs1.org/guidelines/2d-in-retail/)
 
 ## One product inspection
 

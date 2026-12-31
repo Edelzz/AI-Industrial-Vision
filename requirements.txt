@@ -1,3 +1,4 @@
+# Day 01 capture and Day 02 direct decoding (Ubuntu 24.04, Python 3.12)
 numpy==2.6.0
 opencv-python==4.14.0.94
 pillow==13.0.0

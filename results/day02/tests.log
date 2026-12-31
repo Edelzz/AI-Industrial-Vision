@@ -1,0 +1,19 @@
+test_bad_header (test_capture.AcquisitionTests.test_bad_header) ... ok
+test_encoding_failure (test_capture.AcquisitionTests.test_encoding_failure) ... ok
+test_keys_and_clean_pixels (test_capture.AcquisitionTests.test_keys_and_clean_pixels) ... ok
+test_png_manifest_and_missing_image (test_capture.AcquisitionTests.test_png_manifest_and_missing_image) ... ok
+test_probe_measures_instead_of_trusting_driver (test_capture.AcquisitionTests.test_probe_measures_instead_of_trusting_driver) ... ok
+test_read_error (test_capture.AcquisitionTests.test_read_error) ... ok
+test_resolution_mismatch (test_capture.AcquisitionTests.test_resolution_mismatch) ... ok
+test_unavailable (test_capture.AcquisitionTests.test_unavailable) ... ok
+test_closed_window (test_method_a.MethodATests.test_closed_window) ... ok
+test_failure (test_method_a.MethodATests.test_failure) ... ok
+test_fixtures (test_method_a.MethodATests.test_fixtures) ... ok
+test_metrics (test_method_a.MethodATests.test_metrics) ... ok
+test_preview (test_method_a.MethodATests.test_preview) ... ok
+test_validation (test_method_a.MethodATests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.152s
+
+OK

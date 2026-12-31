@@ -1,0 +1,26 @@
+image_id,source,condition,barcode_type,ground_truth_payload,sku,serial,image_path,expected_status,sha256
+QR-01,synthetic,clean,QR Code,PROD:A01:0001,A01,0001,results/day02/samples/QR-01.png,PASS,15f3a70abdd4d5c42fe8a46f2d3ac0c039b5ab55bc9802a76272bcdcae5af4a5
+QR-02,synthetic,clean,QR Code,PROD:A02:0002,A02,0002,results/day02/samples/QR-02.png,PASS,43e7836bfcd444dde6be14ecc7637a1a2154c2eba648e25ea605065d682e2200
+QR-03,synthetic,clean,QR Code,PROD:A03:0003,A03,0003,results/day02/samples/QR-03.png,PASS,0b233c7041635f1754f63b1ac16698d57efe02186dc75f7b562f60a8afad92ad
+QR-04,synthetic,clean,QR Code,PROD:A01:0004,A01,0004,results/day02/samples/QR-04.png,PASS,e134f5ba21031a0830304af8346997c8d87d86a33cba39dc642e86b753f77c7c
+QR-05,synthetic,clean,QR Code,PROD:A02:0005,A02,0005,results/day02/samples/QR-05.png,PASS,036d4c356bcbc4abd04abc0f9c5fad876a849675ddce40324d3f5bd44822eba1
+QR-06,synthetic,clean,QR Code,PROD:A03:0006,A03,0006,results/day02/samples/QR-06.png,PASS,67b74af75e885955d2f09ad3bea779fd7ee629f996cca3f4f779ee665908fbca
+QR-07,synthetic,clean,QR Code,PROD:A01:0007,A01,0007,results/day02/samples/QR-07.png,PASS,c38cd0e38667b7b6e5e9bfab8340a60894f6abbad650444ab9a33b61973878fc
+QR-08,synthetic,clean,QR Code,PROD:A02:0008,A02,0008,results/day02/samples/QR-08.png,PASS,ee31702f3e388e459ad0fc312dc86892b715f8820e311855672bcbfa10c50b05
+QR-09,synthetic,clean,QR Code,PROD:A03:0009,A03,0009,results/day02/samples/QR-09.png,PASS,00358f8d4b2a3b6d0f8d3ce86d72951e9e024d7b4d68dda45ac7dc66c88193a8
+QR-10,synthetic,clean,QR Code,PROD:A01:0010,A01,0010,results/day02/samples/QR-10.png,PASS,45297538c3960088e11ec809b564b4f48ece999a09b429893c81bb7f903d2d0a
+DM-01,synthetic,clean,Data Matrix,PROD:A01:0001,A01,0001,results/day02/samples/DM-01.png,PASS,1da1c6d1d758028d2f123a37a7b289bf4ed6016daf9e48c878b53f12e1c7e5c5
+DM-02,synthetic,clean,Data Matrix,PROD:A02:0002,A02,0002,results/day02/samples/DM-02.png,PASS,2b6e4fac9637a246f184177f4f98fca0a75c804663cf0a662cef5512c7110537
+DM-03,synthetic,clean,Data Matrix,PROD:A03:0003,A03,0003,results/day02/samples/DM-03.png,PASS,1a9ffb5f47a3ea1bed3d9dee224f43d2a974274b1d708e5ac7fc879fe4eb5939
+DM-04,synthetic,clean,Data Matrix,PROD:A01:0004,A01,0004,results/day02/samples/DM-04.png,PASS,7e13bbabb376946212d47093e70f59520a3c6a40a35e7f5befdd512746b40218
+DM-05,synthetic,clean,Data Matrix,PROD:A02:0005,A02,0005,results/day02/samples/DM-05.png,PASS,3068c11e954b9c8b8fa1bbaf084cdd655cf211f0135253feca6d7258cfc4c1f4
+DM-06,synthetic,clean,Data Matrix,PROD:A03:0006,A03,0006,results/day02/samples/DM-06.png,PASS,0acfb488ab77d70c0ea1e05df27b181c3be936591a382ea7fac13a89923d5a98
+DM-07,synthetic,clean,Data Matrix,PROD:A01:0007,A01,0007,results/day02/samples/DM-07.png,PASS,5e20c2480d7d31c44c8f2746d1e449e1a7d88823965a556e7b4a7bbbcc1bf2a0
+DM-08,synthetic,clean,Data Matrix,PROD:A02:0008,A02,0008,results/day02/samples/DM-08.png,PASS,43ea1d83469d4bae15c7772e9f46558a6ed9fdc243adbce482942e33cc585490
+DM-09,synthetic,clean,Data Matrix,PROD:A03:0009,A03,0009,results/day02/samples/DM-09.png,PASS,15a71b4b5e4d035e6e8a4573747f850c388fd04d54c419bdcb065677ee132a1c
+DM-10,synthetic,clean,Data Matrix,PROD:A01:0010,A01,0010,results/day02/samples/DM-10.png,PASS,07bda3a0a507c33e85b24b2e3f5b2d562daa1c8cec50bbef8271fb6d8f78b940
+blank,synthetic,no_code,,,,,results/day02/samples/blank.png,NO_READ,09a5c0e13c2f37dd81d8987afb73a0457c673d2abd595e003db7a17400992266
+malformed,synthetic,format,QR Code,BAD-0001,,,results/day02/samples/malformed.png,FAIL,6b13983087763fb422719529bf2c9caba7d8f6bf05f3b99c1da161b271196948
+unknown,synthetic,sku,Data Matrix,PROD:X99:0002,X99,0002,results/day02/samples/unknown.png,FAIL,9bc6fb4fb07b67810d0b6b6ae5c08a568610be8315335fda4264d28b34facca1
+rotated,synthetic,rotation_90,QR Code,PROD:A01:0001,A01,0001,results/day02/samples/rotated.png,PASS,0cc8394b9ffe2b2cc9ddeb0c4005c4eee9572b4e66946667e53065dcf8bc3e64
+pair,synthetic,multiple,,,,,results/day02/samples/pair.png,ERROR,cb482b789704b23b072a1b97ec8982ded5eb60b28722a5c4e8e49140f8b98cc5
